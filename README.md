@@ -1,109 +1,68 @@
 # Smart Campus Event Management System
 
-A web application planned for Don Bosco Info Tech (DBIT), developed by OUSL Group 66 for EEI4189.
+A centralized, responsive web application developed by **Group 66** (The Open University of Sri Lanka — **EER4189**) for **Don Bosco Info Tech (DBIT)**.
 
-## Current starting stage
+---
 
-Both applications live in this repository and use separate npm packages and lockfiles.
+## Project Overview
 
-```text
-backend/
-  .env.example
-  package.json
-  package-lock.json
-  src/
-    server.js
-    config/database.js
-    scripts/check-db.js
-frontend/smart-campus-hub/
-  package.json
-  package-lock.json
-  index.html
-  vite.config.ts
-  eslint.config.js
-  tsconfig*.json
-  src/
-    main.tsx
-    App.tsx
-    App.css
-    index.css
-```
+Campus event announcements were previously scattered across informal channels and noticeboards, while manual registrations and proposal approvals created heavy administrative overhead. This platform provides a single digital home for campus events with structured proposal approval, venue conflict prevention, role-based access control, and attendance check-in.
 
-The frontend is a minimal placeholder. The backend exposes only its existing API status response. Business features, database models, tables, and migrations are not implemented yet.
+### System Roles & Features
+* **Student:** Create an account, browse/search/filter published events, register for eligible events, view personal registrations, cancel registrations, and submit event feedback.
+* **Event Organizer:** Create and edit draft event proposals, submit proposals for departmental approval, and check in registered participants at events.
+* **Department Coordinator:** Review departmental event proposals, approve/reject/return proposals with feedback reasons, and prevent overlapping venue bookings.
+* **System Administrator:** Manage staff invitations, assign user roles, suspend or restore accounts, and oversee all campus events and registration lists.
 
-## Proposal requirements
+---
 
-- Student and Administrator roles; student registration/login using DBIT student ID.
-- Upcoming event discovery with search and filters by date, category, and faculty.
-- Administrator event creation, editing, deletion, and registration lists.
-- Student event registration, status, and confirmation emails.
-- Automated email reminders 24 hours before events; the feature overview also mentions SMS and deadline notifications.
-- Administrator attendance marking, real-time tracking, and student attendance records.
-- Post-attendance star ratings and comments; administrator feedback reports.
-- Responsive mobile/tablet/desktop UI, password hashing with bcrypt, and targets of a 3-second event listing load, 99% semester availability, and at least 500 concurrent users. These targets require later verification.
+## System Architecture & Deployment
 
-## Technology plan
+* **Frontend:** React + TypeScript + Vite (Deployed on **Vercel**)
+* **Backend REST API:** Node.js + Express + JWT + bcrypt (Deployed on **Railway**)
+* **Database:** MySQL + Sequelize ORM (Hosted on **Aiven**)
 
-- Frontend: React, HTML/CSS, and Bootstrap or Tailwind CSS. The existing starter also uses TypeScript and Vite. A CSS framework has not been selected or installed yet.
-- Backend: Node.js, Express REST API, JWT, and bcrypt.
-- Database: MySQL, mysql2 driver, and Sequelize ORM.
-- Design and development: Figma, Draw.io, VS Code, Git/GitHub, Postman, and XAMPP/WAMP for a local database service.
-- Email/SMS providers and reminder scheduling will be chosen during feature development.
+---
 
-## Local setup
+## Project Team (Group 66)
 
-Use Node.js 22.22 or a compatible newer release (22.22 is the version used for these checks), npm, and MySQL. Run commands from the repository root unless specified otherwise..
+* **S. Sajansan** — Team Lead, Frontend, Integration, Jira & GitHub
+* **A. R. Akisayan** — Database & Backend
+* **C. Paulraj** — UI/UX Design (Figma)
+* **K. A. S. Ashen** — Frontend Support
 
-### Backend
+---
 
+## Quality & Non-Functional Targets
+
+* **Security:** 100% of unauthorized access attempts denied on protected API routes using JWT and role-based middleware.
+* **Data Integrity:** Atomic seat allocation ensuring only 1 successful registration under 20 concurrent requests for a single remaining seat.
+* **Performance & Responsiveness:** Responsive layout across mobile (`360px`) and desktop (`1366px`) viewports, targeting <3s event list response times and 99% monthly uptime.
+
+---
+
+## Local Setup
+
+### 1. Backend
 ```powershell
 cd backend
 npm ci
 Copy-Item .env.example .env
 npm run dev
 ```
+Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET` in `backend/.env` before starting. Run `npm run db:check` to verify MySQL connectivity.
 
-For subsequent starts, keep your existing `.env`; edit its local settings rather than copying over it. The default API URL is `http://localhost:5000`.
-
-Existing API contract: `GET /` returns HTTP 200 with:
-
-```json
-{ "message": "Smart Campus Event Management API is running" }
-```
-
-`CLIENT_ORIGIN` defaults to `http://localhost:5173`. Change it if the frontend uses a different origin. `npm start` starts the API without nodemon. The starter API runs without a database connection.
-
-### Frontend (second terminal)
-
+### 2. Frontend
 ```powershell
 cd frontend/smart-campus-hub
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite (normally `http://localhost:5173`).
-
-### Database preparation
-
-Start your local MySQL service and create an empty `smart_campus_events` database. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` in `backend/.env` to match your local service.
-
-```powershell
-cd backend
-npm run db:check
-```
-
-This command authenticates and closes the connection; it does not create or modify tables. Database connectivity is only confirmed when this command succeeds against your configured MySQL instance. Replace the JWT placeholder with a strong random secret before implementing authentication.
-
-### Validation
-
+### 3. Validation
 ```powershell
 npm --prefix backend run check
 npm --prefix frontend/smart-campus-hub run lint
 npm --prefix frontend/smart-campus-hub run build
 ```
 
-## Git hygiene
-
-The root `.gitignore` excludes dependency folders, generated builds, caches, logs, local environment files, and editor files throughout the repository. `.env.example` files and npm lockfiles stay visible to Git and should be committed. Each teammate installs dependencies with `npm ci`.
-
-Source/configuration changes will remain visible in VS Code until you commit them. Do not commit `node_modules`, `dist`, or `.env`. No business features or deployment are included in this starting stage.
