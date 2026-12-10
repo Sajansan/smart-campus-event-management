@@ -52,7 +52,7 @@ The frontend is a minimal placeholder. The backend exposes only its existing API
 
 ## Local setup
 
-Use Node.js 22.22 or a compatible newer release (22.22 is the version used for these checks), npm, and MySQL. Run commands from the repository root unless specified otherwise.
+Use Node.js 22.22 or a compatible newer release (22.22 is the version used for these checks), npm, and MySQL. Run commands from the repository root unless specified otherwise..
 
 ### Backend
 
