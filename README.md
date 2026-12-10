@@ -28,7 +28,7 @@ Campus event announcements were previously scattered across informal channels an
 
 * **S. Sajansan** — Team Lead, Frontend, Integration, Jira & GitHub
 * **A. R. Akisayan** — Database & Backend
-* **C. Paulraj** — UI/UX Design
+* **C. Paulraj** — UI/UX Design (Figma)
 * **K. A. S. Ashen** — Frontend Support
 
 ---
