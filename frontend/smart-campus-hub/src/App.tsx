@@ -189,6 +189,10 @@ function App() {
     review: `Review proposals for ${session.user.department}.`,
   }[view]
   const homeAction = admin ? 'staff' : organizer ? 'proposals' : coordinator ? 'review' : 'events'
+  const secondAction = admin ? { label: 'Manage events', run: () => navigate('manage') }
+    : organizer ? { label: 'Draft proposal', run: () => setEditor('new') }
+    : coordinator ? { label: 'Department events', run: () => navigate('events') }
+    : { label: 'My events', run: () => navigate('mine') }
   const workspaceLabel = roleLabels[session.user.role]
   return <div className="app-shell"><a className="skip-link" href="#main-content">Skip to content</a>
     {menuOpen ? <button className="sidebar-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/> : null}
@@ -201,7 +205,7 @@ function App() {
       <main id="main-content" className="workspace"><div className="page-heading"><div><span className="eyebrow">{view === 'overview' ? 'A GOOD DAY STARTS HERE' : view === 'mine' ? 'SAVED YOU A PLACE' : admin && view === 'manage' ? 'THE CAMPUS EDIT' : 'OUTSIDE THE CLASSROOM'}</span><h1>{title}</h1>
         {view === 'overview' ? <p><strong>{workspaceLabel}</strong></p> : null}
         <p>{subtitle}</p></div>{organizer ? <button className="button primary" onClick={() => setEditor('new')}><Icon name="plus" size={18}/> Draft proposal</button> : view === 'mine' ? <button className="button secondary" onClick={() => navigate('events')}>Find something new<Icon name="arrow" size={18}/></button> : <span className="semester-tag"><span className="live-dot"/> CAMPUS IS CALLING</span>}</div>
-      {view === 'overview' ? <><section className="campus-hero"><div className="hero-copy"><span className="eyebrow">GOOD THINGS HAPPEN TOGETHER</span><h2>{admin ? <>A little spark.<br/><em>A bigger campus.</em></> : <>Make room for<br/><em>something good.</em></>}</h2><p>{admin ? 'Bring your community together, one thoughtfully planned event at a time.' : 'New skills. Familiar faces. Unexpected connections. Your next great moment might be right here.'}</p><button className="button hero-button" onClick={() => navigate(homeAction)}>{navItems.find(item => item.view === homeAction)?.label}<Icon name="arrow" size={18}/></button></div><div className="hero-art">
+      {view === 'overview' ? <><section className="campus-hero"><div className="hero-copy"><span className="eyebrow">GOOD THINGS HAPPEN TOGETHER</span><h2>{admin ? <>A little spark.<br/><em>A bigger campus.</em></> : <>Make room for<br/><em>something good.</em></>}</h2><p>{admin ? 'Bring your community together, one thoughtfully planned event at a time.' : 'New skills. Familiar faces. Unexpected connections. Your next great moment might be right here.'}</p><div className="hero-actions"><button className="button hero-button" onClick={() => navigate(homeAction)}>{navItems.find(item => item.view === homeAction)?.label}<Icon name="arrow" size={18}/></button><button className="button hero-button hero-button-secondary" onClick={secondAction.run}>{secondAction.label}<Icon name="arrow" size={18}/></button></div></div><div className="hero-art">
           <div className="hero-ticket-wrap">
             <div
               className={`hero-ticket ${spotlight ? 'is-interactive' : ''}`}
