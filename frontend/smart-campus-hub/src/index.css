@@ -1,7 +1,7 @@
 :root {
   font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  color: var(--ink, #172c45);
-  background: var(--background, #e9f0f5);
+  color: var(--ink, #2e1a47);
+  background: var(--background, #f1ecf9);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,7 +24,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--background, #e9f0f5);
+  background: var(--background, #f1ecf9);
 }
 
 button,
@@ -63,14 +63,14 @@ textarea {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--focus, #ff6a3d);
+  outline: 3px solid var(--focus, #9b6cf6);
   outline-offset: 3px;
 }
 
 input:focus,
 textarea:focus {
-  border-color: var(--focus, #ff6a3d) !important;
-  box-shadow: 0 0 0 4px rgba(255, 106, 61, 0.16);
+  border-color: var(--focus, #9b6cf6) !important;
+  box-shadow: 0 0 0 4px rgba(155, 108, 246, 0.16);
 }
 
 h1,
@@ -96,8 +96,8 @@ svg {
 }
 
 ::selection {
-  background: var(--accent, #ff6a3d);
-  color: var(--accent-ink, #172c45);
+  background: var(--accent, #9b6cf6);
+  color: var(--accent-ink, #2e1a47);
 }
 
 .sr-only {
@@ -118,8 +118,8 @@ svg {
   left: 10px;
   transform: translateY(-160%);
   z-index: 20;
-  background: var(--navy, #172c45);
-  color: var(--ice, #e9f0f5);
+  background: var(--navy, #2e1a47);
+  color: var(--ice, #f1ecf9);
   padding: 11px 20px;
   border-radius: 2px;
   font-size: 11px;
